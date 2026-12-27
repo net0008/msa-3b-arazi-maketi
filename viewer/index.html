@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-state="loading">
+<html lang="tr" data-state="loading">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TerraBake</title>
+<title>Türkiye 3B Maket ve Coğrafi Katmanlar</title>
 <link rel="icon" href="./mark.svg">
 <style>
   /* one page fades into the next; the browser drops it unless the first style sheet asks for it */
@@ -85,6 +85,41 @@
 <link rel="stylesheet" href="./panel.css">
 <link rel="stylesheet" href="./maps.css">
 <link rel="stylesheet" href="./controls.css">
+<style id="msa-theme">
+  /* Modern Soru Atlası gömülü 3B Maket koyu tema ve sade arayüz */
+  html, body { background: #0b1120 !important; }
+  #back, #counters, #corner, #legend { display: none !important; }
+  #controls {
+    --ink: #f1f5f9;
+    --sub: #94a3b8;
+    --accent: #38bdf8;
+    --on: rgba(56, 189, 248, 0.22);
+    --glass: rgba(15, 23, 42, 0.90);
+    padding-bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+  }
+  #controls .bar, #sheet {
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow: 0 12px 34px rgba(2, 6, 23, 0.65);
+  }
+  #controls .looks { border-right-color: rgba(148, 163, 184, 0.2); }
+  #controls .look[aria-pressed=true] .look-picture {
+    box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px #38bdf8;
+  }
+  #controls .actions .tool {
+    background: linear-gradient(135deg, #0284c7, #0ea5e9) !important;
+    color: #f8fafc !important;
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
+  }
+  #controls .actions .tool:hover { background: linear-gradient(135deg, #0369a1, #0284c7) !important; }
+  #controls .actions .tool[aria-pressed=true] { background: #e11d48 !important; }
+  #controls .pill { box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.28); }
+  #controls .segments { background: rgba(30, 41, 59, 0.8); }
+  #controls .segments button[aria-pressed=true] { background: #0f172a; color: #38bdf8; }
+  #controls .tool:not([aria-pressed=true]):hover { background: rgba(148, 163, 184, 0.12) !important; }
+  .roads section + section, .roads section + .switch { border-top-color: rgba(148, 163, 184, 0.16); }
+  .switch i { background: #334155; }
+  #error { background: rgba(127, 29, 29, 0.94); color: #fee2e2; border-color: rgba(248, 113, 113, 0.4); }
+</style>
 <script type="importmap">
 { "imports": { "three": "./vendor/three/three.module.js" } }
 </script>
@@ -100,12 +135,11 @@
     const search = new URLSearchParams(location.search)
     const file = search.get('file')
     // the words of the page, or what tells which they are (language.js), before all else
-    const lang = search.get('lang')
+    const lang = search.get('lang') || 'tr'
     window.early = {}
     const read = link => { (window.early[link] = fetch(link)).catch(() => {}) }
     read('./words/languages.json')
-    if (lang || search.get('still') === '1') read(`./words/${encodeURIComponent(lang || 'en')}.json`)
-    else read('/api/viewer')
+    read(`./words/${encodeURIComponent(lang)}.json`)
     for (const name of [...modules, ...(file && looks[search.get('style')] || [])]) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: './' + name }))
     // of a GLB the beginning: it holds the map before all shapes (source.js)
     const ask = link => { (window.early[link] = fetch(link, /\.glb$/i.test(link) ? { headers: { Range: 'bytes=0-1048575' } } : {})).catch(() => {}) }
