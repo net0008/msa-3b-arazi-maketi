@@ -1,0 +1,37 @@
+NOTICE for istanbul-10km.city.parquet, the joined city file of area istanbul-10km (Istanbul, 41.027° N 28.992° E)
+
+This file is a database made from Overture Maps data, release 2026-12-16.0. It is made
+available under the Open Database License (ODbL) 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+Any rights in individual contents of the database are licensed under the Database
+Contents License: https://opendatacommons.org/licenses/dbcl/1-0/
+
+Credit line (also in the file's header, attribution), built from the sources of the
+joined features:
+© Overture Maps Foundation (release 2026-12-16.0); © OpenStreetMap contributors; Global ML Building Footprints, licensed by Microsoft under the Open Database License; Data from TomTom; © ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium (CC BY 4.0)
+
+Sources. Each feature is counted under the dataset of its first source entry; a line
+or polygon joined from pieces of several tiles credits every dataset its pieces credit
+and is counted under the first source of its first piece in the order of the tiles (by j, then i) and of the rows in a tile; the set has no id files, which alone name the Overture ids. The counts of each layer add up to its features in the
+file. A dataset may also be named in further source entries, for example for a height.
+- OpenStreetMap (ODbL-1.0): © OpenStreetMap contributors
+  first source of: buildings 73308, segments 32198, water_areas 202, water_lines 32, green_areas 1566, trees 2040, walls 534, land_use 2611, road_points 2069; named by: buildings 73308, segments 32198, water_areas 202, water_lines 32, green_areas 1566, trees 2040, walls 534, land_use 2611, road_points 2069
+  https://www.openstreetmap.org/copyright
+- Microsoft ML Buildings (ODbL-1.0): Global ML Building Footprints, licensed by Microsoft under the Open Database License
+  first source of: buildings 11768; named by: buildings 11768
+  https://github.com/microsoft/GlobalMLBuildingFootprints
+- TomTom (ODbL-1.0): Data from TomTom
+  first source of: segments 1445; named by: segments 1445
+  https://www.tomtom.com/
+- ESA WorldCover (CC-BY-4.0): © ESA WorldCover project 2020 / Contains modified Copernicus Sentinel data (2020) processed by ESA WorldCover consortium (CC BY 4.0)
+  first source of: green_areas 24; named by: green_areas 24
+  https://esa-worldcover.org/
+
+Overture release: 2026-12-16.0
+Area istanbul-10km (Istanbul, 41.027° N 28.992° E); box of the fetched data (west, south, east, north, degrees): 28.896314277159473, 40.954946646653895, 29.086769722840526, 41.0990592962247
+Joined from 100 tiles of 1000 m counted from the anchor 28.991542, 41.027023 (degrees), in the transverse Mercator of the anchor on WGS84, in istanbul-10km/; extent (west, south, east, north, metres): -5000, -5000, 5000, 5000
+
+How this file was made:
+- tool: terrabake 0.1.0; its source: https://github.com/OldSlash/TerraBake
+- settings: {"block_m": 2000.0, "buildings": {"class_height_m": {"apartments": 15.0, "church": 15.0, "commercial": 12.0, "detached": 6.0, "garage": 3.0, "house": 6.0, "industrial": 8.0, "office": 20.0, "residential": 9.0, "retail": 12.0, "roof": 3.0, "school": 10.0, "shed": 3.0, "warehouse": 8.0}, "fallback_height_m": 6.0, "floor_height_m": 3.0, "min_area_m2": 10.0, "min_hole_area_m2": 20.0}, "green": {"forest_source": "land_cover", "land_cover_level": 8}, "heights": {"clearance_light_m": 2.5, "clearance_rail_m": 6.0, "clearance_road_m": 5.0, "deck_thickness_m": 1.5, "grade_light": 0.08, "grade_motorway": 0.05, "grade_motorway_link": 0.07, "grade_rail": 0.035, "grade_road": 0.08, "grade_steps": 0.5, "grade_trunk_primary": 0.06, "height_per_level_m": 6.5, "light_deck_thickness_m": 0.6, "low_bridge_m": 3.0, "open_depth_per_level_m": 6.5, "portal_depth_m": 6.5, "reach_m": 1400.0, "tunnel_depth_per_level_m": 8.0}, "segments": {"rail_classes": ["unknown", "standard_gauge", "narrow_gauge", "subway", "light_rail", "monorail", "tram", "funicular"], "road_classes": ["unknown", "motorway", "trunk", "primary", "secondary", "tertiary", "residential", "living_street", "unclassified", "service", "pedestrian", "footway", "steps", "path", "track", "cycleway", "bridleway"]}, "tiles": {"chunk": 8, "margin_m": 3000.0, "mode": "point", "size_m": 1000.0}, "tolerance_m": {"buildings": 0.3, "green": 2.0, "land_use": 2.0, "segments": 1.0, "water": 1.0}, "unit_m": 0.1, "walls": {"city_wall_m": 6.0, "retaining_wall_m": 1.0, "tolerance_m": 0.5, "wall_m": 2.0}, "zstd_level": 19}
+- credits worded after https://docs.overturemaps.org/attribution/, read on 2026-11-23
