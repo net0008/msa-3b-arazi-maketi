@@ -1,0 +1,29 @@
+NOTICE for oludeniz-10km.terrain.parquet
+
+These files hold ground heights only, taken from the elevation sources below; they
+hold no Overture or OpenStreetMap data. Each source keeps its own licence. Hand them
+on with this notice next to them.
+
+Credit line:
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+
+Sources, with the grid points each one gave (each point counted once):
+- glo30: Copernicus DEM GLO-30, through Mapterhorn (DLR e.V. and Airbus Defence and Space GmbH, under Copernicus by the European Union and ESA)
+  licence: Licence for Copernicus DEM instance COP-DEM-GLO-30-F, full, free and open
+  kind: surface; datum: EGM2008; points: 4004001
+  credit: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+  also: The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30. Whoever hands this file on binds the next users to the same obligations (licence, article 6) and does not suggest that Copernicus endorses them.
+  worded after: https://github.com/mapterhorn/mapterhorn/blob/main/source-catalog/glo30/LICENSE.pdf
+- points without data (height 0): 0
+- points in all: 4004001
+
+Provider: mapterhorn 0.0.13
+Fetched: 2026-12-29
+Tiles: point mode, edge 1000 m, counted from the anchor 29.115746, 36.552983 (degrees) in its transverse Mercator on WGS84
+Grid: every 5 m from the system's origin
+Box of area oludeniz-10km (west, south, east, north, degrees): 29.05986636921444, 36.50791225921014, 29.171625630785563, 36.598040342753706
+
+How these files were made:
+- tool: terrabake 0.1.0; its source: https://github.com/OldSlash/TerraBake
+- settings: {"block_m": 2000.0, "cell_m": 5.0, "height_unit_m": 0.1}
+- credits worded after the pages above, read on 2026-11-24
