@@ -24,6 +24,12 @@ async function answerTo (link) {
   } catch {
     throw loadError(link)
   }
+  if (!response.ok && response.status === 404 && !/\.glb$/i.test(link)) {
+    try {
+      const fresh = await fetch(link, { cache: 'reload' })
+      if (fresh.ok) response = fresh
+    } catch {}
+  }
   if (!response.ok) throw loadError(link, response.status)
   return response
 }
